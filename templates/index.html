@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureText - Text Encryption & Decryption</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SecureText</h1>
+            <p class="subtitle">Text Encryption & Decryption Tool</p>
+            <p class="course-info">CS166 - Information Security | Team 8</p>
+        </header>
+
+        <main>
+            <!-- Algorithm Selection -->
+            <section class="algorithm-section">
+                <h2>Select Algorithm</h2>
+                <div class="algorithm-buttons">
+                    <button class="algo-btn active" data-algo="caesar">Caesar Cipher</button>
+                    <button class="algo-btn" data-algo="vigenere">Vigenère Cipher</button>
+                    <button class="algo-btn" data-algo="aes">AES-256</button>
+                </div>
+                
+                <div class="algorithm-info" id="algorithm-info">
+                    <p id="algo-description">Caesar Cipher: A substitution cipher where each letter is shifted by a fixed number of positions.</p>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="input-text">Input Text</label>
+                    <textarea id="input-text" placeholder="Enter text to encrypt or decrypt..."></textarea>
+                </div>
+
+                <div class="key-group">
+                    <label for="key-input" id="key-label">Shift Value (0-25)</label>
+                    <input type="text" id="key-input" placeholder="3">
+                </div>
+
+                <div class="action-buttons">
+                    <button id="encrypt-btn" class="action-btn encrypt">Encrypt</button>
+                    <button id="decrypt-btn" class="action-btn decrypt">Decrypt</button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="output-group">
+                    <label for="output-text">Output</label>
+                    <textarea id="output-text" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+                
+                <div class="stats" id="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Algorithm:</span>
+                        <span class="stat-value" id="stat-algo">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Key Info:</span>
+                        <span class="stat-value" id="stat-key">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Security Level:</span>
+                        <span class="stat-value" id="stat-security">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Key Space:</span>
+                        <span class="stat-value" id="stat-keyspace">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Execution Time:</span>
+                        <span class="stat-value" id="stat-time">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization Section -->
+            <section class="visualization-section">
+                <h2>Encryption Visualization</h2>
+                <div class="viz-container" id="visualization">
+                    <p class="viz-placeholder">Encrypt text to see the transformation process</p>
+                </div>
+            </section>
+
+            <!-- Comparison Section -->
+            <section class="comparison-section">
+                <h2>Algorithm Comparison</h2>
+                <button id="compare-btn" class="action-btn compare">Compare All Algorithms</button>
+                
+                <div class="comparison-table" id="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Ciphertext</th>
+                                <th>Time</th>
+                                <th>Key Size</th>
+                                <th>Security</th>
+                                <th>Vulnerability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-body">
+                            <tr>
+                                <td colspan="6" class="empty-row">Enter text and click "Compare All Algorithms"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Educational Info -->
+            <section class="education-section">
+                <h2>About the Algorithms</h2>
+                
+                <div class="algo-card">
+                    <h3>Caesar Cipher (Classical)</h3>
+                    <p><strong>Era:</strong> ~58 BC (Julius Caesar)</p>
+                    <p><strong>Method:</strong> Shifts each letter by a fixed number of positions in the alphabet.</p>
+                    <p><strong>Key Size:</strong> 26 possible keys (shifts 0-25)</p>
+                    <p><strong>Weakness:</strong> Easily broken by brute force (only 26 attempts needed) or frequency analysis.</p>
+                </div>
+
+                <div class="algo-card">
+                    <h3>Vigenère Cipher (Classical)</h3>
+                    <p><strong>Era:</strong> 16th century</p>
+                    <p><strong>Method:</strong> Uses a keyword to determine variable shifts for each letter.</p>
+                    <p><strong>Key Size:</strong> 26^n where n is keyword length</p>
+                    <p><strong>Weakness:</strong> Vulnerable to Kasiski examination; repeating key patterns can be detected.</p>
+                </div>
+
+                <div class="algo-card">
+                    <h3>AES-256 (Modern)</h3>
+                    <p><strong>Era:</strong> 2001 (NIST Standard)</p>
+                    <p><strong>Method:</strong> Block cipher using substitution-permutation network with 14 rounds.</p>
+                    <p><strong>Key Size:</strong> 256 bits (2^256 possible keys)</p>
+                    <p><strong>Strength:</strong> No practical attacks known; used for government TOP SECRET data.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>CS166 Information Security - San José State University - Fall 2025</p>
+            <p>Team 8: Jaspreet Aujla, Akanksha Raghapur, Ryan Shim</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

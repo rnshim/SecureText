@@ -1,0 +1,342 @@
+/* SecureText - Simple CSS Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.course-info {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Sections */
+section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Algorithm Selection */
+.algorithm-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.algo-btn {
+    padding: 10px 20px;
+    border: 2px solid #3498db;
+    background: white;
+    color: #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.algo-btn:hover {
+    background: #ebf5fb;
+}
+
+.algo-btn.active {
+    background: #3498db;
+    color: white;
+}
+
+.algorithm-info {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Input Section */
+.input-group,
+.output-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    resize: vertical;
+    font-family: monospace;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.key-group {
+    margin-bottom: 15px;
+}
+
+.key-group input {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.key-group input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.action-btn.encrypt {
+    background: #27ae60;
+    color: white;
+}
+
+.action-btn.encrypt:hover {
+    background: #219a52;
+}
+
+.action-btn.decrypt {
+    background: #e74c3c;
+    color: white;
+}
+
+.action-btn.decrypt:hover {
+    background: #c0392b;
+}
+
+.action-btn.compare {
+    background: #9b59b6;
+    color: white;
+}
+
+.action-btn.compare:hover {
+    background: #8e44ad;
+}
+
+/* Stats */
+.stats {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.stat-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.stat-value {
+    display: block;
+    color: #2c3e50;
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+/* Visualization */
+.viz-container {
+    min-height: 100px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+.viz-placeholder {
+    color: #888;
+    text-align: center;
+}
+
+.viz-step {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: white;
+    border-left: 3px solid #3498db;
+    border-radius: 0 5px 5px 0;
+}
+
+.viz-step strong {
+    color: #2c3e50;
+}
+
+.viz-arrow {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #3498db;
+}
+
+/* Comparison Table */
+.comparison-table {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+td {
+    vertical-align: top;
+}
+
+.empty-row {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+}
+
+/* Algorithm Cards */
+.algo-card {
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.algo-card:nth-child(2) {
+    border-left-color: #27ae60;
+}
+
+.algo-card:nth-child(3) {
+    border-left-color: #e74c3c;
+}
+
+.algo-card:nth-child(4) {
+    border-left-color: #9b59b6;
+}
+
+.algo-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.algo-card p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    border-top: 2px solid #ddd;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .algorithm-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
